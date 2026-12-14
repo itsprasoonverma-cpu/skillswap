@@ -52,7 +52,8 @@ function AnimatedRoutes() {
 export function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <BrowserRouter>
+      {/* The base path comes from vite.config.ts, so GitHub Pages links work. */}
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <StoreProvider>
           <ToastProvider>
             <ScrollToTop />

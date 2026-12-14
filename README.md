@@ -70,6 +70,14 @@ browser only. Slots are seeded relative to the time the demo is reset, so an
 old demo can show only past slots until you press Reset demo. Ratings are
 stored per session and seeded averages are not editable.
 
+## Deploy
+
+GitHub Pages serves this repo from `https://itsprasoonverma-cpu.github.io/skillswap/`.
+The workflow in `.github/workflows/pages.yml` builds with `VITE_BASE=/skillswap/`,
+so the scripts, styles, images and router links all use that prefix, then copies
+`index.html` to `404.html` so a deep link like `/skillswap/wallet` still opens.
+The site is published from `dist/client`.
+
 ## Develop
 
 ```sh
