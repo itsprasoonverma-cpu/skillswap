@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#032a39" />
+    <title>SkillSwap — Peer skill exchange on time credits</title>
+    <meta name="description" content="SkillSwap is a peer skill exchange for students. Teach a skill, earn time credits, and book sessions with other students. No money, no sign-in." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Gochi+Hand&family=Nunito:ital,wght@0,400..800;1,400..800&family=Sniglet:wght@400;800&family=Space+Mono:ital,wght@0,400;0,700;1,700&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      /* Boot screen: shows before the app and scripts load, then fades out. */
+      #boot {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: #032a39;
+        color: #f4fbfb;
+        font-family: 'Nunito', ui-rounded, system-ui, sans-serif;
+        transition: opacity 0.45s ease, visibility 0.45s ease;
+      }
+      #boot.done {
+        opacity: 0;
+        visibility: hidden;
+      }
+      .boot-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        max-width: 340px;
+        padding: 26px 32px 24px;
+        border: 2px solid #f7ef6e;
+        border-radius: 26px;
+        background: #06384b;
+        box-shadow: 8px 8px 0 #ff2d78;
+        transform: rotate(-2deg);
+        text-align: center;
+      }
+      .boot-logo {
+        margin: 0;
+        font-family: 'Chewy', 'Sniglet', ui-rounded, system-ui, sans-serif;
+        font-size: 42px;
+        line-height: 1;
+        color: #f7ef6e;
+        letter-spacing: 0.01em;
+        -webkit-text-stroke: 2px #032a39;
+        paint-order: stroke fill;
+        text-shadow: 0 3px 0 #f7ef6e;
+      }
+      .boot-tag {
+        margin: 0;
+        font-family: 'Gochi Hand', 'Comic Sans MS', cursive;
+        font-size: 19px;
+        color: #22ecea;
+      }
+      .boot-dots {
+        display: flex;
+        gap: 8px;
+        margin-top: 6px;
+      }
+      .boot-dots span {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #f7ef6e;
+        animation: boot-bounce 0.9s ease-in-out infinite;
+      }
+      .boot-dots span:nth-child(2) {
+        background: #22ecea;
+        animation-delay: 0.15s;
+      }
+      .boot-dots span:nth-child(3) {
+        background: #ff6b9e;
+        animation-delay: 0.3s;
+      }
+      .boot-note {
+        margin: 2px 0 0;
+        font-family: 'Space Mono', ui-monospace, monospace;
+        font-size: 12.5px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #a6c9d2;
+      }
+      .boot-bar {
+        width: 100%;
+        height: 10px;
+        margin-top: 4px;
+        border: 2px solid #1a5970;
+        border-radius: 6px;
+        overflow: hidden;
+        background: #021d28;
+      }
+      .boot-bar::after {
+        content: '';
+        display: block;
+        height: 100%;
+        width: 40%;
+        border-radius: 4px;
+        background: repeating-linear-gradient(-45deg, transparent 0 8px, rgb(255 45 120 / 0.4) 8px 14px), #f7ef6e;
+        animation: boot-slide 1.3s ease-in-out infinite;
+      }
+      @keyframes boot-bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-7px); }
+      }
+      @keyframes boot-slide {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(260%); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .boot-dots span, .boot-bar::after { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="boot" role="status" aria-live="polite" aria-label="Loading SkillSwap">
+      <div class="boot-card">
+        <p class="boot-logo">SkillSwap</p>
+        <p class="boot-tag">Teach an hour. Learn an hour.</p>
+        <div class="boot-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p class="boot-note">Loading your credits</p>
+        <div class="boot-bar" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

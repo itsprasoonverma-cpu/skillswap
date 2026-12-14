@@ -1,0 +1,232 @@
+@import 'tailwindcss';
+
+/*
+  Wild Margins design tokens. A deep teal-navy night, three loud highlighter
+  inks (yellow, cyan, hot pink) plus violet and palm green, chunky rounded
+  display type, a handwriting voice for asides and a typewriter mono for
+  labels. Everything feels drawn in the margin of a notebook.
+
+  Everything rounded is a squircle (global rule below), so radii run a step
+  larger than a plain border-radius would. True circles opt out with .round.
+
+  Text-safe shades: pink-ink and violet-ink are the AA-safe text versions of
+  the brand pink and violet on the night background. The bright brand pink
+  stays for fills and large display type.
+*/
+@theme static {
+  --font-display: 'Sniglet', 'Arial Rounded MT Bold', ui-rounded, system-ui, sans-serif;
+  --font-hand: 'Gochi Hand', 'Comic Sans MS', ui-rounded, cursive;
+  --font-mono: 'Space Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-logo: 'Chewy', 'Sniglet', ui-rounded, system-ui, sans-serif;
+  --font-sans: 'Nunito', ui-rounded, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Night */
+  --color-night: #032a39;
+  --color-night-2: #06384b;
+  --color-night-3: #0b4a61;
+  --color-night-deep: #021d28;
+  --color-line: #1a5970;
+  --color-line-strong: #2c7591;
+
+  /* Inks */
+  --color-yellow: #f7ef6e;
+  --color-yellow-deep: #e9dc35;
+  --color-cyan: #22ecea;
+  --color-cyan-deep: #12c4c2;
+  --color-pink: #ff2d78;
+  --color-pink-deep: #e01661;
+  --color-pink-ink: #ff6b9e;
+  --color-violet: #a66cf2;
+  --color-violet-ink: #c39cff;
+  --color-palm: #4fd65c;
+
+  /* Type on night */
+  --color-paper: #f4fbfb;
+  --color-muted: #a6c9d2;
+  --color-faint: #7fa9b5;
+
+  /* Status */
+  --color-danger: #ff7a8f;
+  --color-danger-fill: #ff4d6a;
+  --color-success: #6ff08a;
+
+  /* Radii (squircle-sized) */
+  --radius-xs: 8px;
+  --radius-control: 14px;
+  --radius-card: 24px;
+  --radius-panel: 30px;
+
+  /* Shadows: hard offset "sticker" shadows in brand inks */
+  --shadow-sticker: 6px 6px 0 var(--color-pink);
+  --shadow-sticker-cyan: 6px 6px 0 var(--color-cyan);
+  --shadow-sticker-sm: 3px 3px 0 var(--color-pink);
+  --shadow-ink: 4px 4px 0 var(--color-night-deep);
+  --shadow-lift: 0 2px 6px rgb(0 0 0 / 0.3), 0 30px 60px -24px rgb(0 0 0 / 0.65);
+  --shadow-glow: 0 0 0 1px rgb(34 236 234 / 0.25), 0 18px 50px -20px rgb(34 236 234 / 0.45);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 140ms;
+  --duration-base: 240ms;
+  --duration-slow: 520ms;
+
+  --animate-sway: sway 6s ease-in-out infinite;
+  --animate-bob: bob 2.6s ease-in-out infinite;
+  --animate-wobble: wobble 3.2s ease-in-out infinite;
+  --animate-draw: draw 1.6s var(--ease-out) both;
+  --animate-wave: wave 9s linear infinite;
+  --animate-pop: pop 0.5s var(--ease-spring) both;
+  --animate-spin-slow: spin 18s linear infinite;
+  --animate-marquee: marquee 34s linear infinite;
+  --animate-wiggle: wiggle 0.5s var(--ease-spring) 1;
+  --animate-lift: lift 0.35s var(--ease-spring) 1;
+
+  @keyframes sway {
+    0%, 100% { transform: rotate(-1.6deg); }
+    50% { transform: rotate(1.8deg); }
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+  }
+  @keyframes wobble {
+    0%, 100% { transform: rotate(-2deg) scale(1); }
+    50% { transform: rotate(1.5deg) scale(1.015); }
+  }
+  @keyframes draw {
+    from { stroke-dashoffset: var(--len, 1200); }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes wave {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.6) rotate(-8deg); }
+    to { opacity: 1; transform: scale(1) rotate(0); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes wiggle {
+    0% { transform: rotate(0) scale(1); }
+    30% { transform: rotate(-11deg) scale(1.14); }
+    60% { transform: rotate(8deg) scale(1.06); }
+    100% { transform: rotate(0) scale(1); }
+  }
+  @keyframes lift {
+    0% { transform: translateY(0); }
+    45% { transform: translateY(-4px); }
+    100% { transform: translateY(-2px); }
+  }
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    corner-shape: squircle;
+    border-color: var(--color-line);
+  }
+  .round,
+  .round::before,
+  .round::after {
+    corner-shape: round;
+  }
+
+  html {
+    background-color: var(--color-night);
+    color-scheme: dark;
+    overflow-x: clip;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--color-night);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-pink);
+    color: #fff;
+  }
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-cyan);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Chunky logo letters: yellow fill, a night outline inside a yellow outline. */
+@utility logo-type {
+  font-family: var(--font-logo);
+  color: var(--color-yellow);
+  letter-spacing: 0.01em;
+  -webkit-text-stroke: 0.06em var(--color-night);
+  paint-order: stroke fill;
+  text-shadow:
+    0 0 0 var(--color-yellow),
+    0.035em 0.035em 0 var(--color-yellow),
+    -0.035em 0.035em 0 var(--color-yellow),
+    0.035em -0.035em 0 var(--color-yellow),
+    -0.035em -0.035em 0 var(--color-yellow);
+}
+
+/* Highlighter swipe behind a word. */
+@utility marker {
+  background-image: linear-gradient(transparent 58%, rgb(255 45 120 / 0.55) 58%, rgb(255 45 120 / 0.55) 90%, transparent 90%);
+  padding-inline: 0.08em;
+  box-decoration-break: clone;
+}
+
+/* Long-form article prose. */
+@utility prose-wild {
+  font-family: var(--font-sans);
+  font-size: 19px;
+  line-height: 1.75;
+  color: var(--color-paper);
+  & p { margin-block: 0 1.25em; }
+  & h2 { font-family: var(--font-display); font-weight: 800; font-size: 30px; line-height: 1.15; color: var(--color-yellow); margin-block: 1.6em 0.6em; }
+  & h3 { font-family: var(--font-display); font-weight: 800; font-size: 23px; color: var(--color-cyan); margin-block: 1.4em 0.5em; }
+  & ul { list-style: none; padding: 0; margin-block: 0 1.25em; }
+  & li { position: relative; padding-left: 1.6em; margin-block: 0.4em; }
+  & li::before { content: '✦'; position: absolute; left: 0.2em; color: var(--color-pink-ink); }
+  & blockquote { font-family: var(--font-hand); font-size: 28px; line-height: 1.35; color: var(--color-cyan); border-left: 4px solid var(--color-pink); padding-left: 0.8em; margin: 1.6em 0; }
+  & strong { color: var(--color-yellow); font-weight: 800; }
+  & code { font-family: var(--font-mono); font-size: 0.85em; background: var(--color-night-2); padding: 0.12em 0.4em; border-radius: 6px; color: var(--color-cyan); }
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+@utility text-pretty {
+  text-wrap: pretty;
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
